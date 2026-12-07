@@ -97,7 +97,7 @@
   <!-- ABOUT -->
   <div id="about" class="page active">
     <div class="about-top">
-      <img class="about-photo" src="images/my_photo-about.jpg" alt="Ding Chuan" width="900" height="1200" decoding="async" fetchpriority="low">
+      <img class="about-photo" data-src="images/my_photo.jpg" alt="Ding Chuan">
       <div class="about-text">
         <h1>Ding Chuan</h1>
         <div class="about-role">Media Professional</div>
@@ -115,19 +115,19 @@
     <div class="about-work-title">Field Work</div>
     <div class="work-grid">
       <div class="work-item" onclick="openLightbox('images/work1.jpg', 'Wimbledon, 2018', 'Interviewing Hong Kong actress Sandra Ng on site at The Championships, Wimbledon.')">
-        <img src="images/work1-card.jpg" alt="Wimbledon 2018" width="1000" height="750" loading="lazy" decoding="async">
+        <img data-src="images/work1.jpg" alt="Wimbledon 2018" loading="lazy" decoding="async">
         <div class="work-caption">Wimbledon, 2018</div>
       </div>
       <div class="work-item" onclick="openLightbox('images/work2.jpg', 'WTA Finals, Singapore 2018', 'On-site interview with former World No. 1 Caroline Wozniacki at the 2018 WTA Finals.')">
-        <img src="images/work2-card.jpg" alt="WTA Finals 2018" width="1000" height="750" loading="lazy" decoding="async">
+        <img data-src="images/work2.jpg" alt="WTA Finals 2018" loading="lazy" decoding="async">
         <div class="work-caption">WTA Finals, Singapore 2018</div>
       </div>
       <div class="work-item" onclick="openLightbox('images/work3.jpg', 'WTA Finals, Shenzhen 2019', 'On-site interview with former World No. 1 Karolína Plíšková at the 2019 WTA Finals.')">
-        <img src="images/work3-card.jpg" alt="WTA Finals 2019" width="1000" height="750" loading="lazy" decoding="async">
+        <img data-src="images/work3.jpg" alt="WTA Finals 2019" loading="lazy" decoding="async">
         <div class="work-caption">WTA Finals, Shenzhen 2019</div>
       </div>
       <div class="work-item" onclick="openLightbox('images/work4.jpg', 'Asian Games, Hangzhou 2023', 'Exclusive interview with Zheng Qinwen, gold medallist in women\'s singles tennis at the 2023 Hangzhou Asian Games.')">
-        <img src="images/work4-card.jpg" alt="Asian Games 2023" width="1000" height="750" loading="lazy" decoding="async">
+        <img data-src="images/work4.jpg" alt="Asian Games 2023" loading="lazy" decoding="async">
         <div class="work-caption">Asian Games, Hangzhou 2023</div>
       </div>
     </div>
@@ -594,7 +594,7 @@ function renderArticles() {
   if (!writingGrid || !academicGrid) return;
   const cardHtml = a => `
     <div class="article-card" onclick="openArticle(${a.id})">
-      <img class="article-card-img" src="images/article${a.id}-card.jpg" alt="${a.title}" width="1000" height="625" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${a.cover || 'images/article' + a.id + '.jpg'}';">
+      <img class="article-card-img" src="${a.cover || 'images/article' + a.id + '.jpg'}" alt="${a.title}" loading="lazy" decoding="async" onerror="this.src='images/article${a.id}.png'">
       <div class="article-card-body">
         <div class="article-outlet">${a.outlet}</div>
         <div class="article-title">${a.title}</div>
@@ -665,10 +665,16 @@ function goHome() {
   document.getElementById('site').classList.remove('visible');
   setTimeout(() => { document.getElementById('landing').classList.remove('hidden'); }, 300);
 }
+function loadSiteImages() {
+  document.querySelectorAll('#site img[data-src]').forEach(image => {
+    if (!image.getAttribute('src')) image.src = image.dataset.src;
+  });
+}
 function enterSite() {
   document.getElementById('landing').classList.add('hidden');
   setTimeout(() => {
     document.getElementById('site').classList.add('visible');
+    loadSiteImages();
     navigateToHash();
   }, 400);
 }

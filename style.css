@@ -27,7 +27,15 @@ body {
 
 .landing-bg {
   position: absolute; inset: 0;
-  background-image: url('images/federer.jpg');
+  background-image: url('images/federer-landing-1600.jpg');
+  background-image: -webkit-image-set(
+    url('images/federer-landing-1600.jpg') 1x,
+    url('images/federer-landing-2400.jpg') 2x
+  );
+  background-image: image-set(
+    url('images/federer-landing-1600.jpg') 1x,
+    url('images/federer-landing-2400.jpg') 2x
+  );
   background-size: cover;
   background-position: center 30%;
   opacity: 0.7;

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ding Chuan — Media Professional</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="images/federer-landing-1600.jpg" imagesrcset="images/federer-landing-1600.jpg 1x, images/federer-landing-2400.jpg 2x" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Karla:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjMGEwYTBhIi8+PHJlY3QgeD0iMTIiIHk9IjUiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iNCIgZmlsbD0iI2Y4ZjdmNCIvPjxwYXRoIGQ9Ik05IDE2IFE5IDIzIDE2IDIzIFEyMyAyMyAyMyAxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjhmN2Y0IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIxNiIgeTE9IjIzIiB4Mj0iMTYiIHkyPSIyNyIgc3Ryb2tlPSIjZjhmN2Y0IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIxMSIgeTE9IjI3IiB4Mj0iMjEiIHkyPSIyNyIgc3Ryb2tlPSIjZjhmN2Y0IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==">
@@ -95,7 +97,7 @@
   <!-- ABOUT -->
   <div id="about" class="page active">
     <div class="about-top">
-      <img class="about-photo" src="images/my_photo.jpg" alt="Ding Chuan">
+      <img class="about-photo" src="images/my_photo-about.jpg" alt="Ding Chuan" width="900" height="1200" decoding="async" fetchpriority="low">
       <div class="about-text">
         <h1>Ding Chuan</h1>
         <div class="about-role">Media Professional</div>
@@ -113,19 +115,19 @@
     <div class="about-work-title">Field Work</div>
     <div class="work-grid">
       <div class="work-item" onclick="openLightbox('images/work1.jpg', 'Wimbledon, 2018', 'Interviewing Hong Kong actress Sandra Ng on site at The Championships, Wimbledon.')">
-        <img src="images/work1.jpg" alt="Wimbledon 2018">
+        <img src="images/work1-card.jpg" alt="Wimbledon 2018" width="1000" height="750" loading="lazy" decoding="async">
         <div class="work-caption">Wimbledon, 2018</div>
       </div>
       <div class="work-item" onclick="openLightbox('images/work2.jpg', 'WTA Finals, Singapore 2018', 'On-site interview with former World No. 1 Caroline Wozniacki at the 2018 WTA Finals.')">
-        <img src="images/work2.jpg" alt="WTA Finals 2018">
+        <img src="images/work2-card.jpg" alt="WTA Finals 2018" width="1000" height="750" loading="lazy" decoding="async">
         <div class="work-caption">WTA Finals, Singapore 2018</div>
       </div>
       <div class="work-item" onclick="openLightbox('images/work3.jpg', 'WTA Finals, Shenzhen 2019', 'On-site interview with former World No. 1 Karolína Plíšková at the 2019 WTA Finals.')">
-        <img src="images/work3.jpg" alt="WTA Finals 2019">
+        <img src="images/work3-card.jpg" alt="WTA Finals 2019" width="1000" height="750" loading="lazy" decoding="async">
         <div class="work-caption">WTA Finals, Shenzhen 2019</div>
       </div>
       <div class="work-item" onclick="openLightbox('images/work4.jpg', 'Asian Games, Hangzhou 2023', 'Exclusive interview with Zheng Qinwen, gold medallist in women\'s singles tennis at the 2023 Hangzhou Asian Games.')">
-        <img src="images/work4.jpg" alt="Asian Games 2023">
+        <img src="images/work4-card.jpg" alt="Asian Games 2023" width="1000" height="750" loading="lazy" decoding="async">
         <div class="work-caption">Asian Games, Hangzhou 2023</div>
       </div>
     </div>
@@ -592,7 +594,7 @@ function renderArticles() {
   if (!writingGrid || !academicGrid) return;
   const cardHtml = a => `
     <div class="article-card" onclick="openArticle(${a.id})">
-      <img class="article-card-img" src="${a.cover || 'images/article' + a.id + '.jpg'}" alt="${a.title}" onerror="this.src='images/article${a.id}.png'">
+      <img class="article-card-img" src="images/article${a.id}-card.jpg" alt="${a.title}" width="1000" height="625" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${a.cover || 'images/article' + a.id + '.jpg'}';">
       <div class="article-card-body">
         <div class="article-outlet">${a.outlet}</div>
         <div class="article-title">${a.title}</div>
@@ -608,7 +610,12 @@ function openArticle(id, updateHash = true) {
   if (!article) return;
   document.getElementById('d-outlet').textContent = article.outlet;
   document.getElementById('d-title').textContent = article.title;
-  document.getElementById('d-rich-content').innerHTML = article.fullHtml;
+  const richContent = document.getElementById('d-rich-content');
+  richContent.innerHTML = article.fullHtml;
+  richContent.querySelectorAll('img').forEach((image, index) => {
+    image.loading = index === 0 ? 'eager' : 'lazy';
+    image.decoding = 'async';
+  });
   document.getElementById('d-link').href = article.link;
   document.getElementById('d-link').style.display = article.hideLink ? 'none' : 'inline-block';
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
